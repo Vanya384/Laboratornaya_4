@@ -13,26 +13,31 @@
  *    getIntervalArray(0, 100) => [ 0, 1, 2, ..., 100 ]
  *    getIntervalArray(3, 3) => [ 3 ]
  */
-function getIntervalArray(number_1,number_2) {
+function getIntervalArray(number_1, number_2) {
     let i;
     let end;
     let counter = 0;
-    if(number_1>=number_2)
-    {
-        i=number_2;
+    if (number_1 >= number_2) {
+        i = number_2;
         end = number_1;
-    }
-    else{
-        i=number_1;
+    } else {
+        i = number_1;
         end = number_2;
     }
     let array = [];
 
-    for(i; i < end+1; ++i){
+    for (i; i < end + 1; ++i) {
         array[counter++] = i;
     }
 
     return array;
+}
+
+function getIntervalArrayMethod(start, end) {
+    const length = end - start + 1;
+    return new Array(length).fill(0).map(function(item, index) {
+        return start + index;
+    });
 }
 
 /**
@@ -48,13 +53,22 @@ function getIntervalArray(number_1,number_2) {
  *    sumArrays([10, 20, 30], [5, 10, 15]) => [15, 30, 45]
  *    sumArrays([-1, 0, 1], [1, 2, 3, 4]) => [0, 2, 4, 4]
  */
-function sumArrays(arr1,arr2) {
-    max = Math.max(arr1.length,arr2.length);
+function sumArrays(array1, array2) {
+    const max = Math.max(array1.length, array2.length);
     let result_arr = [];
-    for(let i =0;i<max;++i){
-        result_arr[i] = (arr1[i] || 0) + (arr2[i] || 0) //метод || в данном случае вернет 0 если значение элемента будет underfined
+    for (let i = 0; i < max; ++i) {
+        result_arr[i] = (array1[i] || 0) + (array2[i] || 0) //метод || в данном случае вернет 0 если значение элемента будет underfined
     }
     return result_arr;
+}
+
+function sumArraysMethod(array1, array2) {
+    const maxLength = Math.max(array1.length, array2.length);
+    return new Array(maxLength).fill(0).map(function(item, index) {
+        const num1 = array1[index] || 0;
+        const num2 = array2[index] || 0;
+        return num1 + num2;
+    });
 }
 
 /**
@@ -69,13 +83,17 @@ function sumArrays(arr1,arr2) {
  *    findElement(['Array', 'Number', 'string'], 'Date') => -1
  *    findElement([0, 1, 2, 3, 4, 5], 5) => 5
  */
-function findElement(array,value) {
-    for(let i = 0;i<array.length;++i){
-        if(array[i] == value){
+function findElement(array, value) {
+    for (let i = 0; i < array.length; ++i) {
+        if (array[i] === value) {
             return i;
         }
     }
     return -1;
+}
+
+function findElementMethod(array, value) {
+    return array.indexOf(value);
 }
 
 /**
@@ -92,14 +110,21 @@ function findElement(array,value) {
  *    findAllOccurrences([ null, undefined, null ], null) => 2
  *    findAllOccurrences([ true, 0, 1, 'true' ], true) => 1
  */
-function findAllOccurrences(array,value) {
+function findAllOccurrences(array, value) {
     let counter = 0;
-    for(let i = 0; i<array.length;++i){
-        if(array[i] === value){
+    for (let i = 0; i < array.length; ++i) {
+        if (array[i] === value) {
             ++counter;
         }
     }
     return counter;
+}
+
+function findAllOccurrencesMethod(arr, item) {
+    const filtered = arr.filter(function(element) {
+        return element === item;
+    });
+    return filtered.length;
 }
 
 /**
@@ -117,12 +142,18 @@ function findAllOccurrences(array,value) {
 function removeFalsyValues(array) {
     let array_2 = [];
     let index = 0;
-    for(let i = 0; i<array.length; ++i){
-        if(array[i]){
-            array_2[index++]  = array[i];
+    for (let i = 0; i < array.length; ++i) {
+        if (array[i]) {
+            array_2[index++] = array[i];
         }
     }
     return array_2;
+}
+
+function removeFalsyValuesMethod(arr) {
+    return arr.filter(function(element) {
+        return Boolean(element);
+    });
 }
 
 /**
@@ -137,14 +168,20 @@ function removeFalsyValues(array) {
  */
 function getStringsLength(array) {
     let array_2 = [];
-    for(let i = 0; i<array.length;++i){
-        if(typeof(array[i]) !== 'string'){
+    for (let i = 0; i < array.length; ++i) {
+        if (typeof(array[i]) !== 'string') {
             console.log("Ошибка,есть нестрочные элементы")
             return -1;
         }
-        array_2[i] =array[i].length;
+        array_2[i] = array[i].length;
     }
     return array_2;
+}
+
+function getStringsLengthMethod(array) {
+    return array.map(function(string) {
+        return string.length;
+    });
 }
 
 /**
@@ -162,16 +199,25 @@ function getStringsLength(array) {
  *   getAverage([ 2, 3, 3 ])  => 2,67
  */
 function getAverage(array) {
-    if(array.length == 0){
-        console.log("Пустой массив");
-        return;
+    if (array.length === 0) {
+        return 0;
     }
     let sum = 0;
-    for(let i =0; i<array.length;++i){
-        sum+= array[i];
+    for (let i = 0; i < array.length; ++i) {
+        sum += array[i];
     }
-    sum = Math.round((sum / arr.length) * 100) / 100 //округляем до двух знаков после запятой
-    return sum/array.length;
+    return Math.round((sum / array.length) * 100) / 100 //округляем до двух знаков после запятой
+}
+
+function getAverageMethod(array) {
+    if (array.length === 0) {
+        return 0;
+    }
+    let sum = 0;
+    array.forEach(function(num) {
+        sum += num;
+    });
+    return Math.round((sum / array.length) * 100) / 100;
 }
 
 /**
@@ -185,12 +231,18 @@ function getAverage(array) {
  *    isSameLength(['cat', 'dog', 'elephant']) => false
  */
 function isSameLength(array) {
-    for(let i =0; i<array.length-1;++i){
-        if(array[i].length !== array[i+1].length){
+    for (let i = 0; i < array.length - 1; ++i) {
+        if (array[i].length !== array[i + 1].length) {
             return false;
         }
     }
     return true;
+}
+
+function isSameLengthMethod(array) {
+    return array.every(function(string) {
+        return string.length === array[0].length;
+    });
 }
 
 /**
@@ -205,14 +257,19 @@ function isSameLength(array) {
  *    isValueEqualsIndex([10, 20, 30, 40, 50]) => false
  */
 function isValueEqualsIndex(array) {
-    for(let i =0;i<array.length;++i){
-        if(array[i] === i){
+    for (let i = 0; i < array.length; ++i) {
+        if (array[i] === i) {
             return true;
         }
     }
     return false;
 }
 
+function isValueEqualsIndexMethod(array) {
+    return array.some(function(val, index) {
+        return val === index;
+    });
+}
 /**
  * Inserts the item into specified array at specified index.
  *
@@ -225,21 +282,26 @@ function isValueEqualsIndex(array) {
  *    insertItem([ 1, 3, 4, 5 ], 2, 1)  => [ 1, 2, 3, 4, 5 ]
  *    insertItem([ 1, 'b', 'c'], 'x', 0) => [ 'x', 1, 'b', 'c' ]
  */
-function insertItem(array,value,number) {
-    if(number<0 || number> array.length){
+function insertItem(array, value, number) {
+    if (number < 0 || number > array.length) {
         console.log("Ошибка");
         return -1;
     }
     let array_2 = [];
-    for(let i= 0; i<number;++i){
-        array_2[i]=array[i];
+    for (let i = 0; i < number; ++i) {
+        array_2[i] = array[i];
     }
     array_2[number] = value;
-    for(let j = number+1; j<array.length+1;++j)
-    {
-        array_2[j] = array[j-1];
+    for (let j = number + 1; j < array.length + 1; ++j) {
+        array_2[j] = array[j - 1];
     }
     return array_2;
+}
+
+function insertItemMethod(array, item, index) {
+    const result = array.slice();
+    result.splice(index, 0, item);
+    return result;
 }
 
 /**
@@ -255,15 +317,22 @@ function insertItem(array,value,number) {
  *    getHead([ 'a', 'b', 'c', 'd'], 0) => []
  */
 function getHead(array, n) {
-    if(n<1 || n>array.length){
+    if (n === 0) {
+        return [];
+    }
+    if (n < 1 || n > array.length) {
         console.log("Ошибка");
         return;
     }
     let array_2 = [];
-    for(let i = 0;i<n;++i){
+    for (let i = 0; i < n; ++i) {
         array_2[i] = array[i];
     }
     return array_2;
+}
+
+function getHeadMethod(array, number) {
+    return array.slice(0, number);
 }
 
 /**
@@ -278,21 +347,28 @@ function getHead(array, n) {
  *    getTail([ 'a', 'b', 'c', 'd'], 3) => [ 'b', 'c', 'd' ]
  *    getTail([ 'a', 'b', 'c', 'd'], 0) => []
  */
-function getTail(array,number) {
-    if(n == 0){
+function getTail(array, number) {
+    if (number === 0) {
         return [];
     }
-    if(number>array.length){
+    if (number > array.length) {
         console.log("Ошибка");
         return;
     }
 
     let array_2 = [];
     let index = 0;
-    for(let i =array.length-number; i<array.length;++i){
+    for (let i = array.length - number; i < array.length; ++i) {
         array_2[index++] = array[i];
     }
     return array_2;
+}
+
+function getTailMethod(array, number) {
+    if (number === 0) {
+        return [];
+    }
+    return array.slice(-number);
 }
 
 /**
@@ -308,13 +384,17 @@ function getTail(array,number) {
  *    doubleArray([]) => []
  */
 function doubleArray(array) {
+    let array_2 = [];
     let len = array.length;
-    for(let i =0;i<len;++i)
-    {
+    for (let i = 0; i < len; ++i) {
         array_2[i] = array[i];
-        array_2[len+i] = array[i];
+        array_2[len + i] = array[i];
     }
     return array_2;
+}
+
+function doubleArrayMethod(arr) {
+    return arr.concat(arr);
 }
 
 /**
@@ -329,14 +409,18 @@ function doubleArray(array) {
  *    toStringList(['rock', 'paper', 'scissors']) => 'rock,paper,scissors'
  */
 function toStringList(array) {
-    let str = '';
-    for(let i =0; i<array.length;++i){
-        str+=String(array[i]);
-        if(i !=  array.length-1){
-            str+=',';
+    let string = '';
+    for (let i = 0; i < array.length; ++i) {
+        string += String(array[i]);
+        if (i != array.length - 1) {
+            string += ',';
         }
     }
-    return str;
+    return string;
+}
+
+function toStringListMethod(array) {
+    return array.join(',');
 }
 
 /**
@@ -352,6 +436,23 @@ function toStringList(array) {
  *   distinct([]) => []
  */
 function distinct(array) {
+    let result = [];
+    for (let i = 0; i < array.length; ++i) {
+        let isDuplicate = false;
+        for (let j = 0; j < result.length; ++j) {
+            if (array[i] === result[j]) {
+                isDuplicate = true;
+                break;
+            }
+        }
+        if (!isDuplicate) {
+            result[result.length] = array[i];
+        }
+    }
+    return result;
+}
+
+function distinctMethod(array) {
     return [...new Set(array)] //метод для возврата уникальных значений
 }
 
@@ -368,13 +469,14 @@ function distinct(array) {
  *    createNDimensionalArray(4, 2) => [[[[0, 0], [0, 0]], [[0, 0], [0, 0]]], [[[0, 0], [0, 0]], [[0, 0], [0, 0]]]]
  *    createNDimensionalArray(1, 1) => [0]
  */
-function createNDimensionalArray(number,size) {
+function createNDimensionalArray(number, size) {
     const result = [];
 
     if (number === 1) {
 
         for (let i = 0; i < size; ++i) {
-        result[i] = 0;}
+            result[i] = 0;
+        }
 
         return result;
     }
@@ -386,6 +488,14 @@ function createNDimensionalArray(number,size) {
     return result;
 }
 
+function createNDimensionalArrayMethod(number, size) {
+    if (number === 1) {
+        return new Array(size).fill(0);
+    }
+    return new Array(size).fill(0).map(function() {
+        return createNDimensionalArrayMethod(number - 1, size);
+    });
+}
 
 /**
  * Flattens a nested array into a single-level array.
@@ -405,10 +515,11 @@ function flattenArray(nestedArray) {
     for (let i = 0; i < nestedArray.length; ++i) {
 
         if (Array.isArray(nestedArray[i])) {
-        const flatSubArray = flattenArray(nestedArray[i]);
-        for (let j = 0; j < flatSubArray.length; ++j) {
-            result[index++] = flatSubArray[j];
-        }} 
+            const flatSubArray = flattenArray(nestedArray[i]);
+            for (let j = 0; j < flatSubArray.length; ++j) {
+                result[index++] = flatSubArray[j];
+            }
+        }
 
         else {
             result[index++] = nestedArray[i];
@@ -418,200 +529,271 @@ function flattenArray(nestedArray) {
     return result;
 }
 
-
-/**
- * Projects each element of the specified array to a sequence
- * and flattens the resulting sequences into one array.
- *
- * @param {any[]} arr - The input array
- * @param {Function} childrenSelector - A transform function to apply to each element
- *                                     that returns an array of children
- * @return {any[]} - The flatted array
- *
- * @example
- *   selectMany([[1, 2], [3, 4], [5, 6]], (x) => x) =>   [ 1, 2, 3, 4, 5, 6 ]
- *   selectMany(['one','two','three'], (x) => x.split('')) =>   ['o','n','e','t','w','o','t','h','r','e','e']
- */
-function selectMany(arr, childrenSelector) {
-    const result = [];
-    let index = 0;
-
-    for (let i = 0; i < arr.length; ++i) {
-        const children = childrenSelector(arr[i]);
-
-        for (let j = 0; j < children.length; ++j) {
-        result[index] = children[j];
-        index += 1;
-        }
-    }
-
-    return result;
+function flattenArrayMethod(nestedArray) {
+    return nestedArray.flat(Infinity);
 }
 
 /**
- * Every month, you record your income and expenses.
- * Expenses may be greater than income.
- * You need to calculate the final balance.
+ * Inserts the item into specified array at specified index.
  *
- * @param {number[][]} arr - The input array [[income, expence], ...]
- * @return {number} - The final balance.
- *
- * @example
- *   calculateBalance([ [ 10, 8 ], [ 5, 1 ] ]) => (10 - 8) + (5 - 1) = 2 + 4 = 6
- *   calculateBalance([ [ 10, 8 ], [ 1, 5 ] ])  => (10 - 8) + (1 - 5) = 2 + -4 = -2
- *   calculateBalance([]) => 0
- */
-function calculateBalance(array) {
-  let balance = 0;
-
-  for (let i = 0; i < array.length; ++i) {
-    balance += array[i][0] - array[i][1];
-  }
-
-  return balance;
-}
-
-
-/**
- * Breaks an array into chunks of the specified size.
- *
- * @param {any[]} arr - The array to be broken into chunks.
- * @param {number} chunkSize - The size of each chunk.
- * @return {any[]} - An array of chunks.
+ * @param {any[]} arr - The input array.
+ * @param {any} item - The item to insert.
+ * @param {number} index - Specified index.
+ * @return {any[]}
  *
  * @example
- *    createChunks([1, 2, 3, 4, 5, 6, 7], 3) => [[1, 2, 3], [4, 5, 6], [7]]
- *    createChunks(['a', 'b', 'c', 'd', 'e'], 2) => [['a', 'b'], ['c', 'd'], ['e']]
- *    createChunks([10, 20, 30, 40, 50], 1) => [[10], [20], [30], [40], [50]]
+ *    insertItem([ 1, 3, 4, 5 ], 2, 1)  => [ 1, 2, 3, 4, 5 ]
+ *    insertItem([ 1, 'b', 'c'], 'x', 0) => [ 'x', 1, 'b', 'c' ]
  */
-function createChunks(array, chunkSize) {
-    const result = [];
-    let resultIndex = 0;
-
-    for (let i = 0; i < array.length; i += chunkSize) {
-        const chunk = [];
-
-        const end = Math.min(i + chunkSize, array.length);
-
-        for (let j = i; j < end; ++j) {
-            chunk[j - i] = array[j];}
-
-        result[resultIndex++] = chunk;
-    }
-
-    return result;
-}
-
-
-/**
- * Generates an array of odd numbers of the specified length.
- *
- * @param {number} len - The length of an array.
- * @return {number[]} - An array of odd numbers.
- *
- * @example
- *    generateOdds(0) => []
- *    generateOdds(1) => [ 1 ]
- *    generateOdds(2) => [ 1, 3 ]
- *    generateOdds(5) => [ 1, 3, 5, 7, 9 ]
- */
-function generateOdds(length) {
-    if(length<0){
+function insertItem(array, value, number) {
+    if (number < 0 || number > array.length) {
         console.log("Ошибка");
         return -1;
     }
-    else if(length == 0){
-        return [];
+    let array_2 = [];
+    for (let i = 0; i < number; ++i) {
+        array_2[i] = array[i];
     }
-    let j =1;
-    let array = [];
-    for(let i =0; i<length;++i){
-        array[i] = j;
-        j+=2;
+    array_2[number] = value;
+    for (let j = number + 1; j < array.length + 1; ++j) {
+        array_2[j] = array[j - 1];
     }
-    return array;
+    return array_2;
+}
+
+function insertItemMethod(array, item, index) {
+    const result = array.slice();
+    result.splice(index, 0, item);
+    return result;
 }
 
 /**
- * Returns an element from the multidimensional array by the specified indices.
- *
- * @param {any[]} arr - The input multidimensional array
- * @param {number[]} indices - The array of indices
- * @return {any} - An element from the array
- *
- * @example
- *   getElementByIndices([[1, 2], [3, 4], [5, 6]], [0,0]) => 1        (arr[0][0])
- *   getElementByIndices(['one','two','three'], [2]) => 'three'  (arr[2])
- *   getElementByIndices([[[ 1, 2, 3]]], [ 0, 0, 1 ]) => 2        (arr[0][0][1])
- */
-function getElementByIndices(array, indices) {
-  let current = array;
-
-  for (let i = 0; i < indices.length; i += 1) {
-    current = current[indices[i]];
-  }
-
-  return current;
-}
-
-
-/**
- * Returns the number of all falsy values in the specified array.
+ * Returns the n first items of the specified array.
  *
  * @param {any[]} arr - The input array.
- * @return {number} - The number of all falsy values.
+ * @param {number} n - Number of items.
+ * @return {any[]}
  *
  * @example
- *  getFalsyValuesCount([]) => 0
- *  getFalsyValuesCount([ 1, '', 3 ]) => 1
- *  getFalsyValuesCount([ -1, 'false', null, 0 ]) => 2
- *  getFalsyValuesCount([ null, undefined, NaN, false, 0, '' ]) => 6
+ *    getHead([ 1, 3, 4, 5 ], 2) => [ 1, 3 ]
+ *    getHead([ 'a', 'b', 'c', 'd'], 3) => [ 'a', 'b', 'c' ]
+ *    getHead([ 'a', 'b', 'c', 'd'], 0) => []
  */
-function getFalsyValuesCount(array) {
-    let count = 0;
-
-    for (let i = 0; i < array.length; ++i) {
-        if (!array[i]) {
-        ++count;
-        }
+function getHead(array, number) {
+    if (number === 0) {
+        return [];
     }
-
-    return count;
+    if (number < 1 || n > array.length) {
+        console.log("Ошибка");
+        return;
+    }
+    let array_2 = [];
+    for (let i = 0; i < n; ++i) {
+        array_2[i] = array[i];
+    }
+    return array_2;
 }
 
+function getHeadMethod(array, number) {
+    return array.slice(0, number);
+}
 
 /**
- * Creates an identity matrix of the specified size.
+ * Returns the n last items of the specified array.
  *
- * @param {number} n - A size of the matrix.
- * @return {number[][]} - An identity matrix.
+ * @param {any[]} arr - The input array.
+ * @param {number} n - Number of items.
+ * @return {any[]}
  *
  * @example
- *     getIdentityMatrix(1)  => [[1]]
- *
- *     getIdentityMatrix(2) => [[1,0],
- *                             [0,1]]
- *
- *                              [[1,0,0,0,0],
- *                              [0,1,0,0,0],
- *     getIdentityMatrix(5) =>  [0,0,1,0,0],
- *                              [0,0,0,1,0],
- *                              [0,0,0,0,1]]
+ *    getTail([ 1, 3, 4, 5 ], 2) => [ 4, 5 ]
+ *    getTail([ 'a', 'b', 'c', 'd'], 3) => [ 'b', 'c', 'd' ]
+ *    getTail([ 'a', 'b', 'c', 'd'], 0) => []
  */
-function getIdentityMatrix(number) {
-    const matrix = [];
-
-    for (let i = 0; i < number;++i) {
-        matrix[i] = [];
-        
-        for (let j = 0; j < number; ++j) {
-        matrix[i][j] = 0;
-        }
-
-        matrix[i][i] = 1;
+function getTail(array, number) {
+    if (number === 0) {
+        return [];
+    }
+    if (number > array.length) {
+        console.log("Ошибка");
+        return;
     }
 
-    return matrix;
+    let array_2 = [];
+    let index = 0;
+    for (let i = array.length - number; i < array.length; ++i) {
+        array_2[index++] = array[i];
+    }
+    return array_2;
+}
+
+function getTailMethod(array, number) {
+    if (number === 0) {
+        return [];
+    }
+    return array.slice(-number);
+}
+
+/**
+ * Returns the doubled array - elements of the specified array
+ * are repeated twice using original order.
+ *
+ * @param {any[]} arr - The input array.
+ * @return {any[]} - The doubled array.
+ *
+ * @example
+ *    doubleArray(['Ace', 10, true])  => ['Ace', 10, true, 'Ace', 10, true]
+ *    doubleArray([0, 1, 2, 3, 4, 5]) => [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+ *    doubleArray([]) => []
+ */
+function doubleArray(array) {
+    let array_2 = [];
+    let len = array.length;
+    for (let i = 0; i < len; ++i) {
+        array_2[i] = array[i];
+        array_2[len + i] = array[i];
+    }
+    return array_2;
+}
+
+function doubleArrayMethod(arr) {
+    return arr.concat(arr);
+}
+
+/**
+ * Concatenates all elements from specified array into single string with ',' delimiter.
+ *
+ * @param {any[]} arr - The input array.
+ * @return {string} - The concatenated string.
+ *
+ * @example
+ *    toStringList([0, false, 'cat', NaN, true, '']) => '0,false,cat,NaN,true,'
+ *    toStringList([1, 2, 3, 4, 5]) => '1,2,3,4,5'
+ *    toStringList(['rock', 'paper', 'scissors']) => 'rock,paper,scissors'
+ */
+function toStringList(array) {
+    let str = '';
+    for (let i = 0; i < array.length; ++i) {
+        str += String(array[i]);
+        if (i != array.length - 1) {
+            str += ',';
+        }
+    }
+    return str;
+}
+
+function toStringListMethod(arr) {
+    return arr.join(',');
+}
+
+/**
+ * Returns array containing only unique values from the specified array.
+ *
+ * @param {any[]} arr - The input array.
+ * @return {any[]} - The array with unique values.
+ *
+ * @example
+ *   distinct([ 1, 2, 3, 3, 2, 1 ]) => [ 1, 2, 3 ]
+ *   distinct([ 'a', 'a', 'a', 'a' ])  => [ 'a' ]
+ *   distinct([ 1, 1, 2, 2, 3, 3, 4, 4]) => [ 1, 2, 3, 4]
+ *   distinct([]) => []
+ */
+function distinct(array) {
+    let result = [];
+    for (let i = 0; i < array.length; ++i) {
+        let isDuplicate = false;
+        for (let j = 0; j < result.length; ++j) {
+            if (array[i] === result[j]) {
+                isDuplicate = true;
+                break;
+            }
+        }
+        if (!isDuplicate) {
+            result[result.length] = array[i];
+        }
+    }
+    return result;
+}
+
+function distinctMethod(array) {
+    return [...new Set(array)] //метод для возврата уникальных значений
+}
+
+/**
+ * Creates an n-dimensional array and fills it with zeros.
+ *
+ * @param {number} n - Depth of outter array (n > 0).
+ * @param {number} size - Length of all arrays (size > 0).
+ * @return {any[]} - The n-dimensional array filled with zeros.
+ *
+ * @example
+ *    createNDimensionalArray(2, 3) => [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+ *    createNDimensionalArray(3, 2) => [[[0, 0], [0, 0]], [[0, 0], [0, 0]]]
+ *    createNDimensionalArray(4, 2) => [[[[0, 0], [0, 0]], [[0, 0], [0, 0]]], [[[0, 0], [0, 0]], [[0, 0], [0, 0]]]]
+ *    createNDimensionalArray(1, 1) => [0]
+ */
+function createNDimensionalArray(number, size) {
+    const result = [];
+
+    if (number === 1) {
+
+        for (let i = 0; i < size; ++i) {
+            result[i] = 0;
+        }
+
+        return result;
+    }
+
+    for (let j = 0; j < size; ++j) {
+        result[j] = createNDimensionalArray(number - 1, size);
+    }
+
+    return result;
+}
+
+function createNDimensionalArrayMethod(number, size) {
+    if (number === 1) {
+        return new Array(size).fill(0);
+    }
+    return new Array(size).fill(0).map(function() {
+        return createNDimensionalArrayMethod(number - 1, size);
+    });
+}
+
+/**
+ * Flattens a nested array into a single-level array.
+ *
+ * @param {any[]} nestedArray - The nested array to be flattened.
+ * @return {any[]} - A single-level array.
+ *
+ * @example
+ *    flattenArray([1, [2, [3, 4], 5], 6]) => [1, 2, 3, 4, 5, 6]
+ *    flattenArray(['a', ['b', ['c', 'd'], 'e'], 'f']) => ['a', 'b', 'c', 'd', 'e', 'f']
+ *    flattenArray([1, 2, 3, 4]) => [1, 2, 3, 4]
+ */
+function flattenArray(nestedArray) {
+    const result = [];
+    let index = 0;
+
+    for (let i = 0; i < nestedArray.length; ++i) {
+
+        if (Array.isArray(nestedArray[i])) {
+            const flatSubArray = flattenArray(nestedArray[i]);
+            for (let j = 0; j < flatSubArray.length; ++j) {
+                result[index++] = flatSubArray[j];
+            }
+        }
+
+        else {
+            result[index++] = nestedArray[i];
+        }
+    }
+
+    return result;
+}
+
+function flattenArrayMethod(nestedArray) {
+    return nestedArray.flat(Infinity);
 }
 
 
@@ -628,16 +810,26 @@ function getIdentityMatrix(number) {
  *    getIndicesOfOddNumbers([11, 22, 33, 44, 55]) => [0, 2, 4]
  */
 function getIndicesOfOddNumbers(array) {
-    let array_2 =[];
+    let array_2 = [];
     let index = 0;
-    for(let i =0;i<array.length;++i){
-        if(array[i]%2 == 1 || array[i]%2 == -1)
-        {
+    for (let i = 0; i < array.length; ++i) {
+        if (array[i] % 2 == 1 || array[i] % 2 == -1) {
             array_2[index++] = i;
         }
     }
     return array_2;
 }
+
+function getIndicesOfOddNumbersMethod(numbers) {
+    const result = [];
+    numbers.forEach(function(num, index) {
+        if (num % 2 !== 0) {
+            result.push(index);
+        }
+    });
+    return result;
+}
+
 
 /**
  * Returns the array of RGB Hex strings from the specified array of numbers.
@@ -656,6 +848,12 @@ function getHexRGBValues(array) {
     }
 
     return result;
+}
+
+function getHexRGBValuesMethod(array) {
+    return array.map(function(num) {
+        return '#' + num.toString(16).padStart(6, '0').toUpperCase();
+    });
 }
 
 /**
@@ -684,11 +882,11 @@ function getMaxItems(array, number) {
 
     for (let i = 0; i < copy.length; ++i) {
         for (let j = i + 1; j < copy.length; ++j) {
-        if (copy[j] > copy[i]) {
-            const temp = copy[i];
-            copy[i] = copy[j];
-            copy[j] = temp;
-        }
+            if (copy[j] > copy[i]) {
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
         }
     }
 
@@ -701,6 +899,17 @@ function getMaxItems(array, number) {
     return result;
 }
 
+function getMaxItemsMethod(array, number) {
+    if (number <= 0 || array.length === 0) {
+        return [];
+    }
+    return array
+        .slice()
+        .sort(function(a, b) {
+            return b - a;
+        })
+        .slice(0, number);
+}
 
 /**
  * Finds and returns an array containing only the common elements found in two arrays.
@@ -714,39 +923,45 @@ function getMaxItems(array, number) {
  *    findCommonElements(['a', 'b', 'c'], ['b', 'c', 'd']) => [ 'b', 'c' ]
  *    findCommonElements([1, 2, 3], ['a', 'b', 'c']) => []
  */
-function findCommonElements(arr1, arr2) {
-  const result = [];
-  let resultIndex = 0;
+function findCommonElements(array1, array2) {
+    const result = [];
+    let resultIndex = 0;
 
-  for (let i = 0; i < arr1.length; ++i) {
-    let isInSecond = false;
+    for (let i = 0; i < array1.length; ++i) {
+        let isInSecond = false;
 
-    for (let j = 0; j < arr2.length; ++j) {
-      if (arr1[i] === arr2[j]) {
-        isInSecond = true;
-        break;
-      }
-    }
-
-    if (isInSecond) {
-      let isAlreadyAdded = false;
-
-      for (let k = 0; k < resultIndex; ++k) {
-        if (arr1[i] === result[k]) {
-          isAlreadyAdded = true;
-          break;
+        for (let j = 0; j < array2.length; ++j) {
+            if (array1[i] === array2[j]) {
+                isInSecond = true;
+                break;
+            }
         }
-      }
 
-      if (!isAlreadyAdded) {
-        result[resultIndex++] = arr1[i];
-      }
+        if (isInSecond) {
+            let isAlreadyAdded = false;
+
+            for (let k = 0; k < resultIndex; ++k) {
+                if (array1[i] === result[k]) {
+                    isAlreadyAdded = true;
+                    break;
+                }
+            }
+
+            if (!isAlreadyAdded) {
+                result[resultIndex++] = array1[i];
+            }
+        }
     }
-  }
 
-  return result;
+    return result;
 }
 
+function findCommonElementsMethod(array1, array2) {
+    const common = array1.filter(function(item) {
+        return array2.includes(item);
+    });
+    return Array.from(new Set(common));
+}
 
 /**
  * Finds the length of the longest increasing and uninterrupted subsequence of a given array of integers.
@@ -773,14 +988,40 @@ function findLongestIncreasingSubsequence(nums) {
             ++currentLen;
             if (currentLen > maxLen) {
                 maxLen = currentLen;
-            }}
+            }
+        }
 
-        else{
-            currentLen = 1;}
+        else {
+            currentLen = 1;
+        }
     }
     return maxLen;
 }
 
+function findLongestIncreasingSubsequenceMethod(nums) {
+    if (nums.length === 0) {
+        return 0;
+    }
+
+    let maxLen = 1;
+    let currentLen = 1;
+
+    nums.forEach(function(num, index) {
+        if (index === 0) {
+            return;
+        }
+        if (num > nums[index - 1]) {
+            currentLen++;
+            if (currentLen > maxLen) {
+                maxLen = currentLen;
+            }
+        } else {
+            currentLen = 1;
+        }
+    });
+
+    return maxLen;
+}
 
 /**
  * Propagates every item in sequence its position times
@@ -797,18 +1038,23 @@ function findLongestIncreasingSubsequence(nums) {
  *  propagateItemsByPositionIndex([ 1,2,3,4,5 ]) => [ 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5 ]
  */
 function propagateItemsByPositionIndex(array) {
-  const result = [];
-  let resultIndex = 0;
+    const result = [];
+    let resultIndex = 0;
 
-  for (let i = 0; i < array.length; ++i) {
-    for (let j = 0; j <= i; ++j) {
-      result[resultIndex++] = array[i];
+    for (let i = 0; i < array.length; ++i) {
+        for (let j = 0; j <= i; ++j) {
+            result[resultIndex++] = array[i];
+        }
     }
-  }
 
-  return result;
+    return result;
 }
 
+function propagateItemsByPositionIndexMethod(array) {
+    return array.flatMap(function(item, index) {
+        return new Array(index + 1).fill(item);
+    });
+}
 /**
  * Shifts an array by n positions. If n is negative, the array is shifted to the left;
  * if positive, it is shifted to the right.
@@ -839,6 +1085,16 @@ function shiftArray(array, number) {
     return result;
 }
 
+function shiftArrayMethod(array, number) {
+    const len = array.length;
+    if (len === 0) {
+        return [];
+    }
+    const shift = ((number % len) + len) % len;
+    const tail = array.slice(-shift);
+    const head = array.slice(0, len - shift);
+    return tail.concat(head);
+}
 
 /**
  * Sorts digit names.
@@ -873,19 +1129,25 @@ function sortDigitNamesByNumericOrder(array) {
     }
 
     for (let i = 0; i < result.length; ++i) {
-        for (let j = i + 1; j < result.length;++j) {
+        for (let j = i + 1; j < result.length; ++j) {
 
-        if (weights[result[j]] < weights[result[i]]) {
-            const temp = result[i];
-            result[i] = result[j];
-            result[j] = temp;
-        }
+            if (weights[result[j]] < weights[result[i]]) {
+                const temp = result[i];
+                result[i] = result[j];
+                result[j] = temp;
+            }
         }
     }
 
     return result;
 }
 
+function sortDigitNamesByNumericOrderMethod(array) {
+    const order = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+    return array.slice().sort(function(a, b) {
+        return order.indexOf(a) - order.indexOf(b);
+    });
+}
 
 /**
  * Swaps the head and tail of the specified array:
@@ -907,22 +1169,33 @@ function sortDigitNamesByNumericOrder(array) {
  *
  */
 function swapHeadAndTail(array) {
-  const result = [];
-  const half = Math.floor(array.length / 2);
-  const tailStart = Math.ceil(array.length / 2);
-  let index = 0;
+    const result = [];
+    const half = Math.floor(array.length / 2);
+    const tailStart = Math.ceil(array.length / 2);
+    let index = 0;
 
-  for (let i = tailStart; i < array.length; ++i) {
-    result[index++] = array[i];
-  }
+    for (let i = tailStart; i < array.length; ++i) {
+        result[index++] = array[i];
+    }
 
-  if (array.length % 2 !== 0) {
-    result[index++] = array[half];
-  }
+    if (array.length % 2 !== 0) {
+        result[index++] = array[half];
+    }
 
-  for (let i = 0; i < half; ++i) {
-    result[index++] = array[i];
-  }
+    for (let i = 0; i < half; ++i) {
+        result[index++] = array[i];
+    }
 
-  return result;
+    return result;
+}
+
+function swapHeadAndTailMethod(array) {
+    const half = Math.floor(array.length / 2);
+    const tailStart = Math.ceil(array.length / 2);
+
+    const head = array.slice(0, half);
+    const middle = array.slice(half, tailStart);
+    const tail = array.slice(tailStart);
+
+    return tail.concat(middle, head);
 }
